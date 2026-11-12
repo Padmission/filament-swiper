@@ -88,6 +88,7 @@
     x-load-src="{{ \Filament\Support\Facades\FilamentAsset::getScriptSrc('filament-swiper-scripts', 'rupadana/filament-swiper') }}">
     @if (count($limitedState))
         <swiper-container
+            initial-slide="{{ $getInitialSlide() }}"
             auto-height="true" {{-- Added this line so that the modals height will auto size --}}
             style="--swiper-navigation-color: #12abe2" {{-- Padmission Blue --}}
             keyboard="true"

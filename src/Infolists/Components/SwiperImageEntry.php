@@ -4,6 +4,7 @@ namespace Rupadana\FilamentSwiper\Infolists\Components;
 
 use Closure;
 use Filament\Infolists\Components\ImageEntry;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Rupadana\FilamentSwiper\Infolists\Components\Concerns\HasEffect;
 use Rupadana\FilamentSwiper\Infolists\Components\Concerns\HasPagination;
@@ -47,6 +48,8 @@ class SwiperImageEntry extends ImageEntry
     protected bool $navigation = true;
 
     protected bool $centeredSlides = false;
+
+    protected int | Closure $initialSlide = 0;
 
     protected bool $autoplay = false;
 
@@ -107,6 +110,18 @@ class SwiperImageEntry extends ImageEntry
         return $this->centeredSlides;
     }
 
+    public function initialSlide(int | Closure $initialSlide): static
+    {
+        $this->initialSlide = $initialSlide;
+
+        return $this;
+    }
+
+    public function getInitialSlide(): int
+    {
+        return (int) $this->evaluate($this->initialSlide);
+    }
+
     public function centeredSlides(bool $centeredSlides = true): SwiperImageEntry
     {
         $this->centeredSlides = $centeredSlides;
@@ -143,11 +158,11 @@ class SwiperImageEntry extends ImageEntry
         return $this->evaluate($this->conversion);
     }
 
-    public function getImageUrl(?string $state = null): ?string
+    public function getImageUrl(?string $state = null, ?Model $relatedRecord = null): ?string
     {
 
         if ($this->getSpatie() == false) {
-            return parent::getImageUrl($state);
+            return parent::getImageUrl($state, $relatedRecord);
         }
 
         $record = $this->getRecord();
